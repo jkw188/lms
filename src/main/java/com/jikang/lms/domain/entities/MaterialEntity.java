@@ -26,13 +26,15 @@ public class MaterialEntity {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="lesson_id", nullable=false)
-    private LessonEntity lesson; // Thuộc về bài học nào
+    @JoinColumn(name="module_id", nullable=false)
+    private ModuleEntity module;
 
-    @Column(name="drive_file_id", nullable=false)
-    private String driveFileId;
+    @Column(name="drive_file_id", nullable=false, length=100)
+    private String driveFileId; // ID từ Google Drive API
+
+    @Column(nullable=false, length=200)
+    private String name;
 
     @Column(nullable=false, length=50)
-    private String type;
-    
+    private String type; // DOCUMENT, QUIZ, VIDEO
 }

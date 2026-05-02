@@ -13,14 +13,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class EnrollmentDto {
-
     private UUID id;
-
-    private ClassroomDto classroom; // Lớp học được đăng ký
-
-    private UserDto student; // Học sinh
-
-    private LocalDateTime enrolledAt; // Thời gian đăng ký
-
-    private Double totalGrade; // Điểm tổng kết
+    private UUID classId;
+    private UUID studentId;
+    private String status; // e.g., PENDING, APPROVED, DROPPED
+    private LocalDateTime enrolledAt;
 }

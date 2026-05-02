@@ -12,12 +12,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class MaterialDto {
-
     private UUID id;
-
-    private LessonDto lesson; // Thuộc bài học nào
-
-    private String driveFileId; // ID file Google Drive
-
-    private String type; // Loại tài liệu (PDF, DOC...)
+    private UUID moduleId;
+    private String driveFileId;
+    private String name;
+    private String type; // e.g., PDF, VIDEO, LINK
 }

@@ -3,9 +3,13 @@ package com.jikang.lms.domain.entities;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -24,21 +28,21 @@ import lombok.NoArgsConstructor;
 public class EnrollmentEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    // Many Enrollments belong to One Classroom
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="class_id", nullable=false)
-    private ClassroomEntity classroom; // Lớp học
+    private ClassroomEntity classroom;
 
-    // Many Enrollments belong to One Student
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="student_id", nullable=false)
-    private UserEntity student; // Học sinh đăng ký
+    private UserEntity student;
 
-    @Column(name="enrolled_at", nullable=false)
+    @Column(length=20)
+    private String status; // e.g., ENROLLED, DROPPED
+
+    @CreationTimestamp
+    @Column(name="enrolled_at", updatable=false)
     private LocalDateTime enrolledAt;
-
-    @Column(name="total_grade")
-    private Double totalGrade;
 }

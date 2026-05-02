@@ -13,14 +13,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class ProfileDto {
-    
-    private UUID id; // ID này trùng với User ID
-    
-    private String fullName; // Họ và tên
-    
-    private LocalDate dob; // Ngày sinh
-    
-    private String degree; // Bằng cấp
-    
-    private String hometown; // Quê quán
+    private UUID userId; // Acts as the ID
+    private String fullName;
+    private LocalDate dob;
+    private String degree;
+    private String hometown;
+    private String avatarUrl;
 }

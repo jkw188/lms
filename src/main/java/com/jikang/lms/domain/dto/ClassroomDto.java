@@ -1,5 +1,6 @@
 package com.jikang.lms.domain.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -13,16 +14,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class ClassroomDto {
-
     private UUID id;
-
     private String name;
-
     private String subject;
-
-    private UserDto teacher; // Giáo viên giảng dạy
-
-    private String status;
-
+    private UUID teacherId;
+    private BigDecimal feePerSession; // Use BigDecimal for currency/money
+    private String inviteCode;
+    private String status; // e.g., ACTIVE, ARCHIVED
     private LocalDateTime deletedAt;
+    private LocalDateTime createdAt;
 }
+

@@ -1,5 +1,6 @@
 package com.jikang.lms.domain.dto;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import lombok.AllArgsConstructor;
@@ -14,5 +15,8 @@ import lombok.NoArgsConstructor;
 public class UserDto {
     private UUID id;
     private String email;
-    // Tuyệt đối không đưa passwordHash vào DTO để bảo mật (Security best practice)
+    private String passwordHash;
+    private String role; // e.g., TEACHER, STUDENT
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

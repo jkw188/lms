@@ -12,14 +12,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class ActionPlanDto {
-
     private UUID id;
-
-    private UserDto teacher; // Giáo viên tạo kế hoạch
-
-    private ClassroomDto classroom; // Lớp học áp dụng
-
-    private Integer targetQuantity; // Số lượng mục tiêu
-
-    private String unit; // Đơn vị đo lường
+    private UUID teacherId;
+    private UUID classId;
+    private String title;
+    private Integer targetQuantity;
+    private String unit; // e.g., STUDENTS, SESSIONS
+    private Boolean isAchieved;
 }

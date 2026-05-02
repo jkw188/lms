@@ -17,32 +17,33 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "profiles")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Table(name="profiles")
 public class ProfileEntity {
-    
+
     @Id
     @Column(name = "user_id")
-    private UUID id; // Primary key
+    private UUID userId;
 
-    // MapsId tells JPA to use the UserEntity's ID as this entity's ID
     @OneToOne(fetch = FetchType.LAZY)
-    @MapsId 
+    @MapsId
     @JoinColumn(name = "user_id")
-    private UserEntity user; // Quan hệ 1-1 với UserEntity
+    private UserEntity user;
 
-    @Column(name = "full_name", nullable = false, length = 100)
+    @Column(name="full_name", length=100)
     private String fullName;
 
-    @Column(name = "dob")
-    private LocalDate dob; // Ngày sinh
+    private LocalDate dob;
 
-    @Column(length = 100)
-    private String degree; // Bằng cấp
+    @Column(length=100)
+    private String degree;
 
-    @Column(length = 100)
-    private String hometown; // Quê quán
+    @Column(length=100)
+    private String hometown;
+
+    @Column(name="avatar_url")
+    private String avatarUrl;
 }

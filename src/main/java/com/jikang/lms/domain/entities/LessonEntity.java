@@ -1,5 +1,6 @@
 package com.jikang.lms.domain.entities;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
@@ -26,15 +27,21 @@ public class LessonEntity {
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="class_id", nullable=false)
-    private ClassroomEntity classroom; // Thuộc về lớp học nào
+    @JoinColumn(name="roadmap_id", nullable=false)
+    private RoadmapEntity roadmap;
 
     @Column(nullable=false, length=50)
-    private String type;
+    private String type; // e.g., NEW_LESSON, REVIEW, EXAM (Học bài mới, ôn tập, luyện đề)
+
+    @Column(nullable=false, length=200)
+    private String title;
 
     @Column(name="order_index", nullable=false)
     private Integer orderIndex;
 
-    @Column(name="is_completed", nullable=false)
-    private Boolean isCompleted;
+    @Column(name="scheduled_date")
+    private LocalDateTime scheduledDate; // Ngày dự kiến học
+
+    @Column(nullable=false, length=20)
+    private String status; // e.g., COMPLETED, UPCOMING
 }

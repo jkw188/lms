@@ -27,15 +27,21 @@ public class ActionPlanEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="teacher_id", nullable=false)
-    private UserEntity teacher; // Kế hoạch của giáo viên nào
+    private UserEntity teacher;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="class_id", nullable=false)
-    private ClassroomEntity classroom; // Áp dụng cho lớp nào
+    private ClassroomEntity classroom;
 
-    @Column(name="target_quantity", nullable=false)
-    private Integer targetQuantity;
+    @Column(nullable=false, length=200)
+    private String title; // Mục tiêu (Ví dụ: Hoàn thành 4 đề thi)
 
-    @Column(nullable=false, length=50)
-    private String unit;
+    @Column(name="target_quantity")
+    private Integer targetQuantity; 
+
+    @Column(length=50)
+    private String unit; // Ví dụ: "đề thi", "bài tập"
+
+    @Column(name="is_achieved", nullable=false)
+    private boolean isAchieved;
 }
