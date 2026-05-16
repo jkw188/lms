@@ -3,13 +3,13 @@ package com.jikang.lms.repositories;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.jikang.lms.domain.entities.UserEntity;
 
 @Repository
-public interface UserRepository extends CrudRepository<UserEntity, UUID> {
+public interface UserRepository extends JpaRepository<UserEntity, UUID> {
     
     // Tìm người dùng qua email (Dùng cho quá trình Đăng nhập / Authentication)
     Optional<UserEntity> findByEmail(String email);

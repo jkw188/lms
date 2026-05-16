@@ -1,25 +1,23 @@
 package com.jikang.lms.repositories;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.EntityGraph;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.repository.PagingAndSortingRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.jikang.lms.domain.entities.EnrollmentEntity;
 
 @Repository
-public interface EnrollmentRepository extends CrudRepository<EnrollmentEntity, UUID>, PagingAndSortingRepository<EnrollmentEntity, UUID> {
+public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, UUID> {
     
-    // Lấy danh sách đăng ký của một học sinh (Kèm theo phân trang)
-    // @EntityGraph giúp gộp câu lệnh JOIN để lấy luôn thông tin Classroom chỉ trong 1 query (Tối ưu hiệu suất)
-    @EntityGraph(attributePaths = {"classroom"})
-    Page<EnrollmentEntity> findByStudent_Id(UUID studentId, Pageable pageable);
+    // Check if a student is already in a class
+    boolean existsByClassIdAndStudentId(UUID classId, UUID studentId);
 
-    // Lấy danh sách học sinh của một lớp học (Kèm theo phân trang)
-    @EntityGraph(attributePaths = {"student"})
-    Page<EnrollmentEntity> findByClassroom_Id(UUID classId, Pageable pageable);
+    // Get all students in a class with Pagination
+    Page<EnrollmentEntity> findByClassIdAndStatus(UUID classId, String status, Pageable pageable);
+    
+    Optional<EnrollmentEntity> findByClassIdAndStudentId(UUID classId, UUID studentId);
 }
