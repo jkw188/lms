@@ -1,16 +1,24 @@
 package com.jikang.lms.application.services;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.jikang.lms.domain.dto.MaterialDto;
 
 public interface MaterialService {
-    // Tương tác với Google Drive API (nếu cần) ở lớp Implementation (Triển khai)
+    MaterialDto save(UUID id, MaterialDto materialDto);
+    List<MaterialDto> findAll();
+    Page<MaterialDto> findAll(Pageable pageable);
+    Optional<MaterialDto> findOne(UUID id);
+    boolean exists(UUID id);
+    MaterialDto partialUpdate(UUID id, MaterialDto materialDto);
+    void delete(UUID id);
+
     MaterialDto addMaterialToModule(MaterialDto materialDto);
-    
-    // Performance: Catch kết quả theo lessonId vì tài liệu hiếm khi thay đổi liên tục
+    // Performance: Consider @Cacheable for materials as they rarely change
     List<MaterialDto> getMaterialsByLesson(UUID lessonId);
-    
-    void removeMaterial(UUID materialId);
 }

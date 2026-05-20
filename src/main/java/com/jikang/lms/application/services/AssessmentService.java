@@ -1,19 +1,22 @@
 package com.jikang.lms.application.services;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.jikang.lms.domain.dto.AssessmentDto;
 
 public interface AssessmentService {
-    
-    AssessmentDto createAssessment(AssessmentDto assessmentDto);
+    AssessmentDto save(UUID id, AssessmentDto assessmentDto);
+    List<AssessmentDto> findAll();
+    Page<AssessmentDto> findAll(Pageable pageable);
+    Optional<AssessmentDto> findOne(UUID id);
+    boolean exists(UUID id);
+    AssessmentDto partialUpdate(UUID id, AssessmentDto assessmentDto);
+    void delete(UUID id);
 
-    // Lấy danh sách các bài kiểm tra của một lớp học
     List<AssessmentDto> getAssessmentsByClassroom(UUID classId);
-
-    AssessmentDto getAssessmentById(UUID assessmentId);
-
-    // Cập nhật hệ số điểm (weight_multiplier) hoặc loại bài kiểm tra (type)
-    AssessmentDto updateAssessment(UUID assessmentId, AssessmentDto assessmentDto);
 }

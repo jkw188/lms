@@ -20,4 +20,6 @@ public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, UU
     Page<EnrollmentEntity> findByClassIdAndStatus(UUID classId, String status, Pageable pageable);
     
     Optional<EnrollmentEntity> findByClassIdAndStudentId(UUID classId, UUID studentId);
+
+    Page<EnrollmentEntity> findByStudent_Id(UUID studentId, Pageable pageable);
 }

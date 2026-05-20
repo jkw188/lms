@@ -1,5 +1,6 @@
 package com.jikang.lms.domain.dto;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -13,7 +14,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ClassroomDto {
+public class ClassroomDto implements Serializable {
     private UUID id;
     private String name;
     private String subject;
