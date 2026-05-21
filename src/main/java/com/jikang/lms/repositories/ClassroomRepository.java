@@ -16,11 +16,11 @@ import com.jikang.lms.domain.entities.ClassroomEntity;
 public interface ClassroomRepository extends JpaRepository<ClassroomEntity, UUID> {
 
     // Query Optimization: Only fetch ACTIVE classes (Soft Delete pattern)
-    @Query("SELECT c FROM Classroom c WHERE c.teacherId = :teacherId AND c.deletedAt IS NULL AND c.status = 'ACTIVE'")
+    @Query("SELECT c FROM ClassroomEntity c WHERE c.teacher.id = :teacherId AND c.deletedAt IS NULL AND c.status = 'ACTIVE'")
     Page<ClassroomEntity> findActiveClassesByTeacher(@Param("teacherId") UUID teacherId, Pageable pageable);
 
     // Join Fetch to avoid N+1 if you need the Teacher's profile when loading a class
-    @Query("SELECT c FROM Classroom c JOIN FETCH c.teacher t WHERE c.id = :id AND c.deletedAt IS NULL")
+    @Query("SELECT c FROM ClassroomEntity c JOIN FETCH c.teacher t WHERE c.id = :id AND c.deletedAt IS NULL")
     Optional<ClassroomEntity> findByIdWithTeacher(@Param("id") UUID id);
     
     Optional<ClassroomEntity> findByInviteCode(String inviteCode);

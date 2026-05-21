@@ -20,5 +20,5 @@ public interface MaterialService {
 
     MaterialDto addMaterialToModule(MaterialDto materialDto);
     // Performance: Consider @Cacheable for materials as they rarely change
-    List<MaterialDto> getMaterialsByLesson(UUID lessonId);
+    List<MaterialDto> getMaterialsByModule(UUID moduleId);
 }

@@ -107,7 +107,7 @@ public class GradeServiceImpl implements GradeService {
         
         // 2. Kiểm tra học sinh có thuộc lớp của bài kiểm tra này không (Business Logic)
         UUID classId = assessment.getClassroom().getId();
-        boolean isEnrolled = enrollmentRepository.existsByClassIdAndStudentId(classId, gradeDto.getStudentId());
+        boolean isEnrolled = enrollmentRepository.existsByClassroom_IdAndStudent_Id(classId, gradeDto.getStudentId());
         
         if (!isEnrolled) {
             throw new IllegalArgumentException("Học sinh này không tham gia lớp học có bài kiểm tra này.");

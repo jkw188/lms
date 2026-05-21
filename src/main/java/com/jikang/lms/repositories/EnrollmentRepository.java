@@ -14,12 +14,12 @@ import com.jikang.lms.domain.entities.EnrollmentEntity;
 public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, UUID> {
     
     // Check if a student is already in a class
-    boolean existsByClassIdAndStudentId(UUID classId, UUID studentId);
+    boolean existsByClassroom_IdAndStudent_Id(UUID classroomId, UUID studentId);
 
     // Get all students in a class with Pagination
-    Page<EnrollmentEntity> findByClassIdAndStatus(UUID classId, String status, Pageable pageable);
+    Page<EnrollmentEntity> findByClassroom_IdAndStatus(UUID classroomId, String status, Pageable pageable);
     
-    Optional<EnrollmentEntity> findByClassIdAndStudentId(UUID classId, UUID studentId);
+    Optional<EnrollmentEntity> findByClassroom_IdAndStudent_Id(UUID classroomId, UUID studentId);
 
     Page<EnrollmentEntity> findByStudent_Id(UUID studentId, Pageable pageable);
 }

@@ -12,5 +12,5 @@ import com.jikang.lms.domain.entities.MaterialEntity;
 public interface MaterialRepository extends JpaRepository<MaterialEntity, UUID> {
     
     // Lấy tất cả tài liệu thuộc về một bài học cụ thể
-    List<MaterialEntity> findByLesson_Id(UUID lessonId);
+    List<MaterialEntity> findByModule_Id(UUID moduleId);
 }

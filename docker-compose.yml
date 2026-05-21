@@ -1,0 +1,27 @@
+version: '3.1'
+ 
+services:
+  db:
+    image: postgres:15
+    container_name: lms_postgres_db
+    ports:
+      - "5433:5432"
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123  # Set a password
+      POSTGRES_DB: lms_db
+      PGTZ: UTC  # PostgreSQL uses PGTZ, not TZ
+    command:
+      - "postgres"
+      - "-c"
+      - "timezone=UTC"  # Use UTC in the database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+ 
+volumes:
+  postgres_data:
+    driver: local

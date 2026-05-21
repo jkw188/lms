@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,16 +29,18 @@ public class UserServiceImpl implements UserService {
     private final ProfileRepository profileRepository;
     private final Mapper<UserEntity, UserDto> userMapper;
     private final Mapper<ProfileEntity, ProfileDto> profileMapper;
+    private final PasswordEncoder passwordEncoder;
 
     public UserServiceImpl(
             UserRepository userRepository,
             ProfileRepository profileRepository,
             Mapper<UserEntity, UserDto> userMapper,
-            Mapper<ProfileEntity, ProfileDto> profileMapper) {
+            Mapper<ProfileEntity, ProfileDto> profileMapper, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.profileRepository = profileRepository;
         this.userMapper = userMapper;
         this.profileMapper = profileMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override

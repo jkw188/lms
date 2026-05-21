@@ -89,7 +89,7 @@ public class RoadmapServiceImpl implements RoadmapService {
     public List<RoadmapDto> getVisibleRoadmapsByClass(UUID classId) {
         // Tối ưu hiệu suất: EntityGraph đã được định nghĩa trong RoadmapRepository
         // giúp load kèm Lessons trong 1 query duy nhất.
-        return roadmapRepository.findByClassIdAndIsVisibleTrue(classId).stream()
+        return roadmapRepository.findByClassroom_IdAndIsVisibleTrue(classId).stream()
                 .map(roadmapMapper::mapTo)
                 .collect(Collectors.toList());
     }

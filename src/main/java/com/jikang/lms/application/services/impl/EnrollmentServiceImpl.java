@@ -113,7 +113,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             throw new IllegalArgumentException("Chỉ người dùng có vai trò STUDENT mới được tham gia lớp học.");
         }
 
-        if (enrollmentRepository.existsByClassIdAndStudentId(classroom.getId(), studentId)) {
+        if (enrollmentRepository.existsByClassroom_IdAndStudent_Id(classroom.getId(), studentId)) {
             throw new IllegalArgumentException("Học sinh này đã tham gia lớp học này từ trước.");
         }
 
@@ -140,7 +140,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
     @Override
     @Transactional(readOnly = true)
     public Page<EnrollmentDto> getClassroomStudents(UUID classId, Pageable pageable) {
-        return enrollmentRepository.findByClassIdAndStatus(classId, "ENROLLED", pageable)
+        return enrollmentRepository.findByClassroom_IdAndStatus(classId, "ENROLLED", pageable)
                 .map(enrollmentMapper::mapTo);
     }
 

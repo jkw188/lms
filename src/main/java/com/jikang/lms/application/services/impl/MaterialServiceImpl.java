@@ -104,9 +104,9 @@ public class MaterialServiceImpl implements MaterialService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<MaterialDto> getMaterialsByLesson(UUID lessonId) {
+    public List<MaterialDto> getMaterialsByModule(UUID moduleId) {
         // Đã có sẵn hàm custom trong MaterialRepository
-        return materialRepository.findByLesson_Id(lessonId).stream()
+        return materialRepository.findByModule_Id(moduleId).stream()
                 .map(materialMapper::mapTo)
                 .collect(Collectors.toList());
     }

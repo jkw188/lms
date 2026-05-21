@@ -14,5 +14,5 @@ public interface RoadmapRepository extends JpaRepository<RoadmapEntity, UUID> {
     
     // Performance: Use EntityGraph to fetch Lessons alongside the Roadmap in 1 query
     @EntityGraph(attributePaths = {"lessons"})
-    List<RoadmapEntity> findByClassIdAndIsVisibleTrue(UUID classId);
+    List<RoadmapEntity> findByClassroom_IdAndIsVisibleTrue(UUID classroomId);
 }

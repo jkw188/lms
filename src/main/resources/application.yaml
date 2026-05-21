@@ -1,37 +1,34 @@
 spring:
   application:
     name: jikang-school-api
-
+ 
   datasource:
-    # PostgreSQL standard URL format
-    url: jdbc:postgresql://localhost:5432/jikang_school_db
-    username: postgres          # Default PostgreSQL username
-    password: Lyna1748@
+    url: jdbc:postgresql://localhost:5433/lms_db?disableTimestampTimeZone=true
+    username: postgres
+    password: password123
     driver-class-name: org.postgresql.Driver
     
-    # Performance Consideration: Connection Pool (Hồ chứa kết nối)
+    # Connection Pool
     hikari:
-      maximum-pool-size: 10     # Prevents overwhelming the DB with connections
-      minimum-idle: 5           # Keeps connections ready for fast API response
-      idle-timeout: 300000      # 5 minutes
-      connection-timeout: 20000 # 20 seconds
-
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+ 
   jpa:
     hibernate:
-      # Use 'update' for now. We will switch to 'validate' when we add Flyway
       ddl-auto: update 
-    show-sql: true              # Print SQL queries for debugging
+    show-sql: true
     properties:
       hibernate:
         format_sql: true
-        # Tell Hibernate exactly which dialect to use for query optimization
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        
-        # Performance Consideration: Batching (Xử lý hàng loạt)
         jdbc:
-          batch_size: 50        # Insert/Update 50 rows at a time
+          batch_size: 50
           order_inserts: true
           order_updates: true
-
+          time_zone: UTC
+    open-in-view: false
+ 
 server:
   port: 8080
