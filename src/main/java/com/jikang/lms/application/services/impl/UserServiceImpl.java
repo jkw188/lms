@@ -107,16 +107,19 @@ public class UserServiceImpl implements UserService {
             userDto.setId(UUID.randomUUID());
         }
 
-        UserEntity userEntity = userMapper.mapFrom(userDto);
-        UserEntity savedUser = userRepository.save(userEntity);
+        String encodedPassword = passwordEncoder.encode(userDto.getPasswordHash());
+        userDto.setPasswordHash(encodedPassword);
 
-        // Khởi tạo Profile tự động liên kết (Single Responsibility)
+        UserEntity userEntity = userMapper.mapFrom(userDto);
+
+        // Khởi tạo Profile và gán ngược lại cho user (quan hệ 2 chiêu)
         ProfileEntity profileEntity = ProfileEntity.builder()
-                .userId(savedUser.getId())
-                .user(savedUser)
+                .user(userEntity)
                 .fullName("New Member")
                 .build();
-        profileRepository.save(profileEntity);
+        userEntity.setProfile(profileEntity);
+
+        UserEntity savedUser = userRepository.save(userEntity);
 
         return userMapper.mapTo(savedUser);
     }
